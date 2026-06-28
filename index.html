@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tletutor - เรียนออนไลน์ง่ายๆ ทุกที่ทุกเวลา</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Custom Theme CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR (ใช้ร่วมกันทุกหน้า ของฝั่งนักเรียน)
+============================================================= -->
+<nav class="navbar navbar-expand-lg navbar-dark tlt-navbar sticky-top" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand tlt-brand" href="#" data-nav="home">
+      <i class="bi bi-mortarboard-fill"></i> Tletutor
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link nav-link-tlt" href="#" data-nav="home">หน้าแรก</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-tlt" href="#" data-nav="news">ข่าวสาร</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-tlt" href="#" data-nav="courses">เลือกซื้อคอร์ส</a></li>
+      </ul>
+      <ul class="navbar-nav align-items-lg-center gap-2" id="navAuthArea">
+        <!-- เติมด้วย JS ตามสถานะ login -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     APP ROOT - ทุก "หน้า" ของฝั่งนักเรียนจะถูกสลับแสดง/ซ่อน
+     ด้วยคลาส d-none ผ่าน JavaScript (showPage)
+============================================================= -->
+<main id="appRoot">
+
+  <!-- ---------------- หน้าแรก (Home) ---------------- -->
+  <section id="page-home" class="tlt-page">
+    <div class="tlt-hero">
+      <div class="container py-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <span class="badge tlt-badge-soft mb-3"><i class="bi bi-stars"></i> เรียนได้ทุกที่ ทุกเวลา</span>
+            <h1 class="tlt-hero-title">เรียนสนุก เข้าใจง่าย<br>กับ <span class="tlt-text-grad">Tletutor</span></h1>
+            <p class="tlt-hero-sub">คอร์สเรียนออนไลน์คุณภาพ ออกแบบโดยติวเตอร์มืออาชีพ เรียนซ้ำได้ไม่จำกัด พร้อมเอกสารประกอบให้ดาวน์โหลดฟรี</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-tlt-primary btn-lg px-4" data-nav="courses"><i class="bi bi-bag-check"></i> เลือกซื้อคอร์สเลย</button>
+              <button class="btn btn-tlt-outline btn-lg px-4" data-nav="news"><i class="bi bi-megaphone"></i> ดูข่าวสาร</button>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <div class="tlt-hero-art">
+              <i class="bi bi-mortarboard-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="tlt-section-title mb-0">ข่าวประชาสัมพันธ์ล่าสุด</h2>
+        <button class="btn btn-sm btn-tlt-outline" data-nav="news">ดูทั้งหมด <i class="bi bi-arrow-right"></i></button>
+      </div>
+      <div class="row g-4" id="homeNewsRow"><!-- เติมด้วย JS --></div>
+    </div>
+
+    <div class="container py-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="tlt-section-title mb-0">คอร์สแนะนำ</h2>
+        <button class="btn btn-sm btn-tlt-outline" data-nav="courses">ดูคอร์สทั้งหมด <i class="bi bi-arrow-right"></i></button>
+      </div>
+      <div class="row g-4" id="homeCoursesRow"><!-- เติมด้วย JS --></div>
+    </div>
+  </section>
+
+  <!-- ---------------- หน้าข่าวสาร (News) ---------------- -->
+  <section id="page-news" class="tlt-page d-none">
+    <div class="tlt-page-header">
+      <div class="container">
+        <h1><i class="bi bi-megaphone-fill"></i> ข่าวประชาสัมพันธ์</h1>
+        <p class="mb-0 opacity-90">ทุกความเคลื่อนไหวและประกาศจาก Tletutor</p>
+      </div>
+    </div>
+    <div class="container py-5">
+      <div class="row g-4" id="newsListRow"><!-- เติมด้วย JS --></div>
+    </div>
+  </section>
+
+  <!-- ---------------- หน้าเลือกซื้อคอร์ส (Courses) ---------------- -->
+  <section id="page-courses" class="tlt-page d-none">
+    <div class="tlt-page-header">
+      <div class="container">
+        <h1><i class="bi bi-bag-check-fill"></i> เลือกซื้อคอร์ส</h1>
+        <p class="mb-0 opacity-90">คอร์สเรียนคุณภาพ คัดสรรโดยทีมติวเตอร์ Tletutor</p>
+      </div>
+    </div>
+    <div class="container py-5">
+      <div class="row g-4" id="courseListRow"><!-- เติมด้วย JS --></div>
+    </div>
+  </section>
+
+  <!-- ---------------- หน้าตะกร้าสินค้า & สั่งซื้อ (Cart) ---------------- -->
+  <section id="page-cart" class="tlt-page d-none">
+    <div class="tlt-page-header">
+      <div class="container">
+        <h1><i class="bi bi-cart-check-fill"></i> ตะกร้าสินค้า</h1>
+        <p class="mb-0 opacity-90">ตรวจสอบรายการคอร์สก่อนชำระเงิน</p>
+      </div>
+    </div>
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div id="cartItemsWrap"><!-- เติมด้วย JS --></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="tlt-card p-4 position-sticky" style="top:90px;">
+            <h5 class="fw-bold mb-3">สรุปคำสั่งซื้อ</h5>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">จำนวนคอร์ส</span>
+              <span id="cartCount">0</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3 fs-5">
+              <span class="fw-bold">ยอดรวม</span>
+              <span class="fw-bold tlt-text-purple" id="cartTotal">฿0</span>
+            </div>
+            <hr>
+            <p class="fw-semibold mb-2"><i class="bi bi-qr-code"></i> สแกน QR เพื่อชำระเงิน</p>
+            <div class="text-center mb-3">
+              <img id="qrCodeImg" src="" alt="QR Code ชำระเงิน" class="img-fluid rounded-3 border tlt-qr-img">
+            </div>
+            <hr>
+            <p class="fw-semibold mb-2"><i class="bi bi-upload"></i> อัปโหลดสลิปการโอนเงิน</p>
+            <input type="file" class="form-control mb-2" id="slipUploadInput" accept="image/*">
+            <div class="text-center mb-3 d-none" id="slipPreviewWrap">
+              <img id="slipPreviewImg" src="" alt="ตัวอย่างสลิป" class="img-fluid rounded-3 border" style="max-height:180px;">
+            </div>
+            <p class="text-muted small mb-3"><i class="bi bi-info-circle"></i> หลังอัปโหลดสลิป แอดมินจะตรวจสอบและอนุมัติก่อนคอร์สจะเข้าห้องเรียนของคุณ</p>
+            <button class="btn btn-tlt-primary w-100 btn-lg" id="btnConfirmOrder" disabled>
+              <i class="bi bi-check-circle"></i> กดยืนยันการสั่งซื้อ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- หน้าห้องเรียนของฉัน (My Courses) ---------------- -->
+  <section id="page-mycourses" class="tlt-page d-none">
+    <div class="tlt-page-header">
+      <div class="container">
+        <h1><i class="bi bi-easel2-fill"></i> ห้องเรียนของฉัน</h1>
+        <p class="mb-0 opacity-90">คอร์สที่คุณเป็นเจ้าของแล้ว เรียนได้ไม่จำกัด</p>
+      </div>
+    </div>
+    <div class="container py-5">
+      <div class="row g-4" id="myCoursesRow"><!-- เติมด้วย JS --></div>
+    </div>
+  </section>
+
+  <!-- ---------------- หน้าเรียน (Course Player) ---------------- -->
+  <section id="page-player" class="tlt-page d-none">
+    <div class="container py-4">
+      <button class="btn btn-tlt-outline btn-sm mb-3" data-nav="mycourses"><i class="bi bi-arrow-left"></i> กลับห้องเรียนของฉัน</button>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm mb-3" id="playerVideoWrap">
+            <!-- iframe เติมด้วย JS -->
+          </div>
+          <h3 class="fw-bold" id="playerCourseTitle">ชื่อคอร์ส</h3>
+          <p class="text-muted" id="playerCourseDesc">รายละเอียดคอร์ส</p>
+        </div>
+        <div class="col-lg-4">
+          <div class="tlt-card p-4">
+            <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-arrow-down"></i> เอกสารประกอบการเรียน</h5>
+            <a href="#" id="playerDownloadBtn" target="_blank" class="btn btn-tlt-primary w-100">
+              <i class="bi bi-download"></i> ดาวน์โหลดเอกสาร
+            </a>
+            <p class="text-muted small mt-3 mb-0">ดาวน์โหลดไฟล์ประกอบการเรียนเก็บไว้ทบทวนได้ตลอดเวลา</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- หน้า Login (สมาชิก) ---------------- -->
+  <section id="page-login" class="tlt-page d-none">
+    <div class="tlt-auth-wrap">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="tlt-card p-4 p-md-5">
+              <div class="text-center mb-4">
+                <i class="bi bi-mortarboard-fill tlt-auth-icon"></i>
+                <h3 class="fw-bold mt-2">เข้าสู่ระบบ</h3>
+                <p class="text-muted small">เข้าสู่ระบบเพื่อเริ่มเรียนกับ Tletutor</p>
+              </div>
+              <div class="alert alert-danger d-none" id="loginError"></div>
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label class="form-label">อีเมล</label>
+                  <input type="email" class="form-control" id="loginEmail" required placeholder="name@email.com">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">รหัสผ่าน</label>
+                  <input type="password" class="form-control" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-tlt-primary w-100 btn-lg mb-3">เข้าสู่ระบบ</button>
+                <p class="text-center small mb-0">ยังไม่มีบัญชี? <a href="#" data-nav="register" class="tlt-link">สมัครสมาชิก</a></p>
+                <p class="text-center small mt-2 mb-0"><a href="#" data-nav="adminlogin" class="text-muted">เข้าสู่ระบบสำหรับแอดมิน</a></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- หน้า Register (สมาชิก) ---------------- -->
+  <section id="page-register" class="tlt-page d-none">
+    <div class="tlt-auth-wrap">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-7 col-lg-6">
+            <div class="tlt-card p-4 p-md-5">
+              <div class="text-center mb-4">
+                <i class="bi bi-person-plus-fill tlt-auth-icon"></i>
+                <h3 class="fw-bold mt-2">สมัครสมาชิก</h3>
+                <p class="text-muted small">สร้างบัญชีเพื่อเริ่มเรียนกับ Tletutor</p>
+              </div>
+              <div class="alert alert-danger d-none" id="registerError"></div>
+              <form id="registerForm">
+                <div class="mb-3">
+                  <label class="form-label">ชื่อ-นามสกุล</label>
+                  <input type="text" class="form-control" id="regFullname" required placeholder="ชื่อ นามสกุล">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">อีเมล</label>
+                  <input type="email" class="form-control" id="regEmail" required placeholder="name@email.com">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">ที่อยู่</label>
+                  <textarea class="form-control" id="regAddress" rows="2" required placeholder="ที่อยู่สำหรับติดต่อ"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">รหัสผ่าน</label>
+                  <input type="password" class="form-control" id="regPassword" required placeholder="อย่างน้อย 6 ตัวอักษร">
+                </div>
+                <button type="submit" class="btn btn-tlt-primary w-100 btn-lg mb-3">สมัครสมาชิก</button>
+                <p class="text-center small mb-0">มีบัญชีอยู่แล้ว? <a href="#" data-nav="login" class="tlt-link">เข้าสู่ระบบ</a></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- หน้า Login Admin ---------------- -->
+  <section id="page-adminlogin" class="tlt-page d-none">
+    <div class="tlt-auth-wrap tlt-auth-admin">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="tlt-card p-4 p-md-5">
+              <div class="text-center mb-4">
+                <i class="bi bi-shield-lock-fill tlt-auth-icon"></i>
+                <h3 class="fw-bold mt-2">เข้าสู่ระบบแอดมิน</h3>
+                <p class="text-muted small">สำหรับผู้ดูแลระบบ Tletutor เท่านั้น</p>
+              </div>
+              <div class="alert alert-danger d-none" id="adminLoginError"></div>
+              <form id="adminLoginForm">
+                <div class="mb-3">
+                  <label class="form-label">Username</label>
+                  <input type="text" class="form-control" id="adminUsername" required placeholder="username@admin.ac.th">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" class="form-control" id="adminPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-tlt-dark w-100 btn-lg mb-3">เข้าสู่ระบบแอดมิน</button>
+                <p class="text-center small mb-0"><a href="#" data-nav="login" class="text-muted">กลับสู่หน้าสมาชิก</a></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     ADMIN DASHBOARD (แสดง/ซ่อนแยกจาก appRoot ทั้งหมดด้วย d-none)
+============================================================= -->
+<div id="adminRoot" class="d-none">
+  <nav class="navbar navbar-expand-lg navbar-dark tlt-navbar-admin">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand tlt-brand" href="#"><i class="bi bi-speedometer2"></i> Tletutor Admin</a>
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-white-50 small d-none d-sm-inline"><i class="bi bi-person-circle"></i> 1234@admin.ac.th</span>
+        <button class="btn btn-sm btn-outline-light" id="btnAdminLogout"><i class="bi bi-box-arrow-right"></i> ออกจากระบบ</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-4 py-4">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-lg-2 mb-4">
+        <div class="tlt-card p-2">
+          <div class="list-group list-group-flush" id="adminTabs">
+            <a href="#" class="list-group-item list-group-item-action active" data-admintab="overview"><i class="bi bi-grid-1x2-fill"></i> ภาพรวม</a>
+            <a href="#" class="list-group-item list-group-item-action" data-admintab="courses"><i class="bi bi-journal-bookmark-fill"></i> จัดการคอร์ส</a>
+            <a href="#" class="list-group-item list-group-item-action" data-admintab="news"><i class="bi bi-megaphone-fill"></i> จัดการข่าวสาร</a>
+            <a href="#" class="list-group-item list-group-item-action" data-admintab="settings"><i class="bi bi-gear-fill"></i> ตั้งค่าระบบ</a>
+            <a href="#" class="list-group-item list-group-item-action" data-admintab="orders"><i class="bi bi-receipt"></i> ออเดอร์</a>
+            <a href="#" class="list-group-item list-group-item-action" data-admintab="members"><i class="bi bi-people-fill"></i> สมาชิก</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="col-lg-10">
+
+        <!-- ภาพรวม -->
+        <div class="admin-tab" id="admintab-overview">
+          <h3 class="fw-bold mb-4">ภาพรวมระบบ</h3>
+          <div class="row g-3" id="adminStatsRow"><!-- เติมด้วย JS --></div>
+        </div>
+
+        <!-- จัดการคอร์ส -->
+        <div class="admin-tab d-none" id="admintab-courses">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold mb-0">จัดการคอร์สเรียน</h3>
+            <button class="btn btn-tlt-primary" id="btnAddCourse"><i class="bi bi-plus-circle"></i> เพิ่มคอร์สใหม่</button>
+          </div>
+          <div class="tlt-card p-3 p-md-4 mb-4 d-none" id="courseFormWrap">
+            <h5 class="fw-bold mb-3" id="courseFormTitle">เพิ่มคอร์สใหม่</h5>
+            <form id="courseForm">
+              <input type="hidden" id="courseEditId">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">ชื่อคอร์ส</label>
+                  <input type="text" class="form-control" id="courseName" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">ราคา (บาท)</label>
+                  <input type="number" class="form-control" id="coursePrice" min="0" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">รูปปกคอร์ส</label>
+                  <input type="file" class="form-control" id="courseImageUpload" accept="image/*">
+                  <div class="d-flex align-items-center gap-2 mt-2">
+                    <img id="courseImagePreview" src="" class="tlt-form-img-preview d-none" alt="ตัวอย่างรูปปก">
+                    <input type="text" class="form-control form-control-sm" id="courseImage" placeholder="หรือวางลิงก์รูปภาพ https://...">
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">รายละเอียดคอร์ส</label>
+                  <textarea class="form-control" id="courseDesc" rows="2" required></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">ลิงก์วิดีโอเรียน (embed URL)</label>
+                  <input type="text" class="form-control" id="courseVideo" placeholder="https://www.youtube.com/embed/...">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">ลิงก์ไฟล์เอกสารดาวน์โหลด</label>
+                  <input type="text" class="form-control" id="courseDownload" placeholder="https://...">
+                </div>
+              </div>
+              <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-tlt-primary"><i class="bi bi-save"></i> บันทึกคอร์ส</button>
+                <button type="button" class="btn btn-light" id="btnCancelCourseForm">ยกเลิก</button>
+              </div>
+            </form>
+          </div>
+          <div class="table-responsive tlt-card p-0">
+            <table class="table align-middle mb-0 tlt-table">
+              <thead><tr><th>รูป</th><th>ชื่อคอร์ส</th><th>ราคา</th><th>รายละเอียด</th><th class="text-end">การจัดการ</th></tr></thead>
+              <tbody id="adminCourseTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- จัดการข่าวสาร -->
+        <div class="admin-tab d-none" id="admintab-news">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold mb-0">จัดการข่าวประชาสัมพันธ์</h3>
+            <button class="btn btn-tlt-primary" id="btnAddNews"><i class="bi bi-plus-circle"></i> เพิ่มข่าวใหม่</button>
+          </div>
+          <div class="tlt-card p-3 p-md-4 mb-4 d-none" id="newsFormWrap">
+            <h5 class="fw-bold mb-3" id="newsFormTitle">เพิ่มข่าวใหม่</h5>
+            <form id="newsForm">
+              <input type="hidden" id="newsEditId">
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <label class="form-label">หัวข้อข่าว</label>
+                  <input type="text" class="form-control" id="newsTitle" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">รูปภาพข่าว</label>
+                  <input type="file" class="form-control" id="newsImageUpload" accept="image/*">
+                  <div class="d-flex align-items-center gap-2 mt-2">
+                    <img id="newsImagePreview" src="" class="tlt-form-img-preview d-none" alt="ตัวอย่างรูปข่าว">
+                    <input type="text" class="form-control form-control-sm" id="newsImage" placeholder="หรือวางลิงก์รูปภาพ">
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">เนื้อหาข่าว</label>
+                  <textarea class="form-control" id="newsContent" rows="3" required></textarea>
+                </div>
+              </div>
+              <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-tlt-primary"><i class="bi bi-save"></i> บันทึกข่าว</button>
+                <button type="button" class="btn btn-light" id="btnCancelNewsForm">ยกเลิก</button>
+              </div>
+            </form>
+          </div>
+          <div class="row g-3" id="adminNewsRow"></div>
+        </div>
+
+        <!-- ตั้งค่าระบบ -->
+        <div class="admin-tab d-none" id="admintab-settings">
+          <h3 class="fw-bold mb-4">ตั้งค่าระบบ</h3>
+          <div class="tlt-card p-4" style="max-width:480px;">
+            <h5 class="fw-bold mb-3"><i class="bi bi-qr-code"></i> QR Code รับเงิน</h5>
+            <p class="text-muted small">รูปนี้จะแสดงในหน้าตะกร้าสินค้าให้ลูกค้าสแกนจ่ายเงิน</p>
+            <div class="text-center mb-3">
+              <img id="settingsQrPreview" src="" class="img-fluid rounded-3 border tlt-qr-img" alt="QR Code">
+            </div>
+            <label class="form-label">อัปโหลดรูป QR Code ใหม่</label>
+            <input type="file" class="form-control" id="qrUploadInput" accept="image/*">
+            <p class="text-muted small mt-2 mb-0">หรือวางลิงก์รูปภาพ:</p>
+            <div class="input-group mt-1">
+              <input type="text" class="form-control" id="qrUrlInput" placeholder="https://...">
+              <button class="btn btn-tlt-primary" id="btnSaveQrUrl">บันทึก</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ออเดอร์ -->
+        <div class="admin-tab d-none" id="admintab-orders">
+          <h3 class="fw-bold mb-4">รายการออเดอร์ทั้งหมด</h3>
+          <div class="table-responsive tlt-card p-0">
+            <table class="table align-middle mb-0 tlt-table">
+              <thead><tr><th>เลขที่ออเดอร์</th><th>ชื่อลูกค้า</th><th>คอร์สที่ซื้อ</th><th>ยอดรวม</th><th>วันที่</th><th>สลิป</th><th>สถานะ</th><th class="text-end">การจัดการ</th></tr></thead>
+              <tbody id="adminOrderTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- สมาชิก -->
+        <div class="admin-tab d-none" id="admintab-members">
+          <h3 class="fw-bold mb-4">รายชื่อสมาชิก</h3>
+          <div class="table-responsive tlt-card p-0">
+            <table class="table align-middle mb-0 tlt-table">
+              <thead><tr><th>ชื่อ-นามสกุล</th><th>อีเมล</th><th>ที่อยู่</th><th>จำนวนคอร์สที่ซื้อ</th><th>วันที่สมัคร</th></tr></thead>
+              <tbody id="adminMemberTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODALS
+============================================================= -->
+<!-- Modal: ยืนยันคำสั่งซื้อสำเร็จ -->
+<div class="modal fade" id="orderSuccessModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content tlt-card border-0">
+      <div class="modal-body text-center p-5">
+        <i class="bi bi-hourglass-split tlt-pending-icon"></i>
+        <h4 class="fw-bold mt-3">ส่งคำสั่งซื้อสำเร็จ!</h4>
+        <p class="text-muted">แอดมินกำลังตรวจสอบสลิปการโอนเงินของคุณ<br>คอร์สจะปรากฏในห้องเรียนทันทีที่ได้รับการอนุมัติ</p>
+        <div class="tlt-order-id-box my-3">
+          <span class="small text-muted d-block">เลขที่ออเดอร์</span>
+          <span class="fw-bold fs-5 tlt-text-purple" id="successOrderId">-</span>
+        </div>
+        <button class="btn btn-tlt-primary w-100" id="btnGoToMyCourses" data-bs-dismiss="modal">ไปที่ห้องเรียนของฉัน</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: ดูรูปสลิปขนาดเต็ม (สำหรับแอดมิน) -->
+<div class="modal fade" id="slipViewModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content tlt-card border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">สลิปการโอนเงิน</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center pt-0">
+        <img id="slipViewImg" src="" alt="สลิปการโอนเงิน" class="img-fluid rounded-3 border">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<!-- Custom App Logic -->
+<script src="app.js"></script>
+</body>
+</html>
